@@ -2,6 +2,8 @@
 # ============================================================
 # OpenAI 兼容中转站 · 余额查询脚本
 # 适用：one-api / new-api / 各类 OpenAI 兼容计费面板
+# 计费接口格式：https://你的站点/v1/dashboard/billing
+# 注意：不是聊天接口 /v1/chat/completions，也不是站点根地址
 # 兼容 sh / bash / mksh（Termux、安卓终端管理器均可）
 # 依赖：curl、awk、sed（无需 jq、bc）
 # ============================================================
@@ -26,7 +28,7 @@ KEY="${2:-${API_KEY:-}}"
 
 # 未提供站点地址时询问
 if [ -z "$BASE" ]; then
-  printf "请输入计费接口地址（例如 https://your-relay.example.com/v1/dashboard/billing）: "
+  printf "请输入计费接口地址（格式：https://你的站点/v1/dashboard/billing，不是聊天接口）: "
   read BASE
 fi
 if [ -z "$BASE" ]; then
